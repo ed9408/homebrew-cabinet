@@ -1,36 +1,39 @@
 class Cabinet < Formula
   desc "Genera proyectos frontend, backend o fullstack a partir de una arquitectura"
   homepage "https://github.com/ed9408/cabinet"
-  version "0.1.0"
+  version "0.2.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/ed9408/cabinet/releases/download/v0.1.0/cabinet-darwin-arm64"
-      sha256 "20c90ee258ccd4fa18e9c63235f97ec8a03ca14b5590b8847193cc22906d5250"
+      url "https://github.com/ed9408/cabinet/releases/download/v0.2.0/cabinet-darwin-arm64"
+      sha256 "5b27de1c377953ea2381565f507a254ff92cd090711796364388d817cb151520"
     end
     on_intel do
-      url "https://github.com/ed9408/cabinet/releases/download/v0.1.0/cabinet-darwin-x64"
-      sha256 "3fca2cc27cd2bd16d0afcaf0566adb5a31b465bc6406239ff6a3097e23e40bdd"
+      url "https://github.com/ed9408/cabinet/releases/download/v0.2.0/cabinet-darwin-x64"
+      sha256 "938e59c26908ceec9ba0569f2967e19f2677872714e5d08812a6ee1340ec78c3"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/ed9408/cabinet/releases/download/v0.1.0/cabinet-linux-arm64"
-      sha256 "4d403f78e37e486e1be34f4352684d4020ead7f8b086f312abbda50e57c75d68"
+      url "https://github.com/ed9408/cabinet/releases/download/v0.2.0/cabinet-linux-arm64"
+      sha256 "f45b9630f8600398e1491abcad08a41775aa0c30fb36a485313b2baae2a67aa2"
     end
     on_intel do
-      url "https://github.com/ed9408/cabinet/releases/download/v0.1.0/cabinet-linux-x64"
-      sha256 "c52f5b358ba2ccd63c966793e69041cd1078343a306daf9646b0bc3d5740c67a"
+      url "https://github.com/ed9408/cabinet/releases/download/v0.2.0/cabinet-linux-x64"
+      sha256 "ed1477476f5497288f60ee8bd96a7d8182a57e51cdbd819e47a459fba2958614"
     end
   end
 
   def install
     bin.install Dir["cabinet-*"].first => "cabinet"
+    # Ejecuta `cabinet completion <shell>` e instala cada script donde Homebrew lo carga automáticamente.
+    generate_completions_from_executable(bin/"cabinet", "completion", shells: [:bash, :zsh, :fish, :pwsh])
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/cabinet --version")
+    assert_match "compdef _cabinet cabinet", shell_output("#{bin}/cabinet completion zsh")
   end
 end
