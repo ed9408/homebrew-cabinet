@@ -1,28 +1,28 @@
 class Cabinet < Formula
   desc "Genera proyectos frontend, backend o fullstack a partir de una arquitectura"
   homepage "https://github.com/ed9408/cabinet"
-  version "0.3.0"
+  version "0.4.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/ed9408/cabinet/releases/download/v0.3.0/cabinet-darwin-arm64"
-      sha256 "243f80ede3fd146cfc04c3890e58a10544842fe189827a0897537d57ebeb00da"
+      url "https://github.com/ed9408/cabinet/releases/download/v0.4.0/cabinet-darwin-arm64"
+      sha256 "8f61ea7093d9fa73e0896bd69cb6cfae2f817344e1cd2cc3411bf201d6ce04a4"
     end
     on_intel do
-      url "https://github.com/ed9408/cabinet/releases/download/v0.3.0/cabinet-darwin-x64"
-      sha256 "ba90bb2e02b88203434cc787c2a791c18de066fe1e2b94027ca8d3bac693c95c"
+      url "https://github.com/ed9408/cabinet/releases/download/v0.4.0/cabinet-darwin-x64"
+      sha256 "0823efbadf5ce979d5b4b4fbecf6ccad7cf1ffd32b278e34045eefc7c48fdbc0"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/ed9408/cabinet/releases/download/v0.3.0/cabinet-linux-arm64"
-      sha256 "76ef399a09325ad494e16873e4282f9ade696159932752850db04643f333d0b3"
+      url "https://github.com/ed9408/cabinet/releases/download/v0.4.0/cabinet-linux-arm64"
+      sha256 "edfe7091a4927034554cd6265aea8efc86126ee9fd85a7c417ca6de54358bceb"
     end
     on_intel do
-      url "https://github.com/ed9408/cabinet/releases/download/v0.3.0/cabinet-linux-x64"
-      sha256 "06132f36487be8b80a7b3929527ba99b2860b708a1aa7e3304f36d9ba1b7534d"
+      url "https://github.com/ed9408/cabinet/releases/download/v0.4.0/cabinet-linux-x64"
+      sha256 "3f73295fbf93a688ddf9f36dd183a9ff07d82865907578955e75aacba5fc56a4"
     end
   end
 
